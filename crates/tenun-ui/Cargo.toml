@@ -8,7 +8,6 @@ description = "Slint desktop UI for Tenun Download Manager"
 [dependencies]
 tenun-core = { workspace = true }
 slint = { workspace = true }
-tokio = { workspace = true }
 anyhow = { workspace = true }
 tracing = { workspace = true }
 arboard = { workspace = true }

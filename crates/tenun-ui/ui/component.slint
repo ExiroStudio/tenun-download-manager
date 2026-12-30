@@ -1,0 +1,82 @@
+import { Theme } from "theme.slint";
+import { Button } from "std-widgets.slint";
+export component CustomInput inherits Rectangle {
+    border-color: Theme.secondary-foreground;
+    border-width: 1px;
+    border-radius: Theme.radius;
+    height: 35px;
+    background: Theme.darkMode ? Theme.gray-900 : Theme.gray-100;
+
+    VerticalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+
+        TextInput {
+            text: "123";
+            vertical-alignment: center;
+            color: Theme.primary;
+        }
+    }
+}
+
+export component PrimaryButton inherits Rectangle {
+    height: 35px;
+    min-width: 100px;
+    border-radius: Theme.radius;
+    background: Theme.primary;
+
+    Text {
+        color: Theme.primary-foreground;
+        text: "Add";
+        font-weight: 700;
+    }
+}
+
+component BarProgress inherits Rectangle {
+    in property <float> progress: 0;
+    property <float> display-progress: Math.clamp(root.progress, 0, 1);
+    animate display-progress {
+        duration: 200ms;
+        easing: ease-out;
+    }
+
+    height: 5px;
+    background: Theme.progress;
+    border-bottom-right-radius: Theme.radius;
+    border-bottom-left-radius: Theme.radius;
+    clip: true;
+
+    Rectangle {
+        x: 0;
+        y: 0;
+        height: parent.height;
+        width: parent.width * (root.display-progress);
+        background: Theme.progress-foreground;
+    }
+}
+
+export component DownloadRow inherits Rectangle {
+    height: 35px;
+    background: Theme.card;
+    border-top-left-radius: Theme.radius;
+    border-top-right-radius: Theme.radius;
+
+    in property <float> progress;
+
+    VerticalLayout {
+        HorizontalLayout {
+            cross-axis-alignment: center;
+            padding-left: 7px; 
+            padding-right: 7px; 
+
+            Text {
+                color: Theme.primary;
+                text: "Filename";
+            }
+        }
+
+        BarProgress {
+            progress: progress;
+        }
+    }
+}

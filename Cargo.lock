@@ -5974,7 +5974,6 @@ dependencies = [
  "slint",
  "slint-build",
  "tenun-core",
- "tokio",
  "tracing",
  "tray-icon",
  "winres",

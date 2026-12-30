@@ -1,41 +1,51 @@
 export global Theme {
-    in-out property <bool> is-dark: false;
+    in property <bool> darkMode: true;
 
-    // Background & Surfaces
-    out property <color> background: is-dark ? #1A1B1E : #F6F7F9;
-    out property <color> surface: is-dark ? #25262B : #FFFFFF;
-    out property <color> surface-secondary: is-dark ? #2C2E33 : #F0F2F5;
-    out property <color> surface-hover: is-dark ? #2F3136 : #F8F9FA;
+    out property <color> gray-0:    oklch(1, 0, 0);
+    out property <color> gray-50:   oklch(0.985, 0, 0);
+    out property <color> gray-100:  oklch(0.97, 0, 0);
+    out property <color> gray-200:  oklch(0.922, 0, 0);
+    out property <color> gray-300:  oklch(0.87, 0, 0);
+    out property <color> gray-400:  oklch(0.708, 0, 0);
+    out property <color> gray-500:  oklch(0.556, 0, 0);
+    out property <color> gray-600:  oklch(0.439, 0, 0);
+    out property <color> gray-700:  oklch(0.371, 0, 0);
+    out property <color> gray-800:  oklch(0.269, 0, 0);
+    out property <color> gray-900:  oklch(0.205, 0, 0);
+    out property <color> gray-950:  oklch(0.145, 0, 0);
+    out property <color> gray-1000: oklch(0, 0, 0);
 
-    // Text & Content
-    out property <color> text: is-dark ? #F1F3F5 : #14161A;
-    out property <color> text-secondary: is-dark ? #909296 : #5B6472;
-    out property <color> text-muted: is-dark ? #6C7077 : #868E96;
+    out property <length> radius: 8px;
 
-    // Borders & Lines
-    out property <color> border: is-dark ? #2C2E33 : #E4E7EC;
-    out property <color> input-border: is-dark ? #373A40 : #D5D9E0;
-    out property <color> input-border-focus: #3B5BDB;
+    out property <color> background:           darkMode ? gray-950 : gray-0;
+    out property <color> foreground:           darkMode ? gray-50 : gray-950;
 
-    // Accent & Status
-    out property <color> accent: #3B5BDB;
-    out property <color> accent-hover: #364FC7;
-    out property <color> accent-light: is-dark ? #242E4C : #EDF2FF;
-    out property <color> paused: #9AA3B2;
-    out property <color> success: #2F7D4F;
-    out property <color> success-light: is-dark ? #1E382B : #EBFBEE;
-    out property <color> error: #E03131;
-    out property <color> error-light: is-dark ? #3B2125 : #FFF5F5;
+    out property <color> card:                 darkMode ? gray-900 : gray-200;
+    out property <color> card-foreground:      darkMode ? gray-50 : gray-950;
+    out property <color> popover:              darkMode ? gray-900 : gray-0;
+    out property <color> popover-foreground:   darkMode ? gray-50 : gray-950;
 
-    // Metrics & Radius
-    out property <length> radius-card: 10px;
-    out property <length> radius-dialog: 14px;
-    out property <length> radius-pill: 20px;
-    out property <length> touch-target-min: 44px;
+    out property <color> primary:              darkMode ? gray-50 : gray-900;
+    out property <color> primary-foreground:   darkMode ? gray-900 : gray-50;
+    out property <color> secondary:            darkMode ? gray-800 : gray-100;
+    out property <color> secondary-foreground: darkMode ? gray-50 : gray-900;
 
-    // Typography
-    out property <length> font-title: 18px;
-    out property <length> font-body: 15px;
-    out property <length> font-caption: 13px;
-    out property <length> font-small: 12px;
+    out property <color> muted:                darkMode ? gray-800 : gray-100;
+    out property <color> muted-foreground:     darkMode ? gray-400 : gray-500;
+    out property <color> accent:               darkMode ? gray-600 : gray-300;
+    out property <color> accent-foreground:    darkMode ? gray-100 : gray-800;
+
+    out property <color> progress:               darkMode ? gray-700 : gray-300;
+    out property <color> progress-foreground:    darkMode ? gray-300 : gray-800;
+
+    out property <color> destructive:          darkMode ? gray-0 : gray-1000;
+    out property <color> border:               darkMode ? gray-800 : gray-200;
+    out property <color> input:                darkMode ? gray-700 : gray-300;
+    out property <color> ring:                 darkMode ? gray-500 : gray-400;
+
+    out property <color> chart-1:              darkMode ? gray-50 : gray-900;
+    out property <color> chart-2:              darkMode ? gray-300 : gray-600;
+    out property <color> chart-3:              darkMode ? gray-400 : gray-500;
+    out property <color> chart-4:              darkMode ? gray-500 : gray-400;
+    out property <color> chart-5:              darkMode ? gray-600 : gray-300;
 }

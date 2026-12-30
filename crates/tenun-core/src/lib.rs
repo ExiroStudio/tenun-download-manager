@@ -18,6 +18,7 @@ pub mod probe;
 pub mod retry;
 pub mod segment;
 pub mod state;
+pub mod ui;
 
 pub use category::FileCategory;
 pub use checksum::{
